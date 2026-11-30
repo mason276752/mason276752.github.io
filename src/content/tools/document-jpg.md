@@ -5,7 +5,7 @@ url: https://mason276752.github.io/document-jpg/
 repo: https://github.com/mason276752/document-jpg
 icon: /icons/document-jpg.svg
 category: files
-order: 7
+order: 8
 features:
   - 自動找出紙張四角，拖曳微調時有放大鏡
   - 拉正歪斜、去除陰影，變成白底文件

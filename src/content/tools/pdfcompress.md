@@ -5,7 +5,7 @@ url: https://mason276752.github.io/pdfcompress/
 repo: https://github.com/mason276752/pdfcompress
 icon: /icons/pdfcompress.svg
 category: files
-order: 8
+order: 9
 features:
   - 只壓圖片，文字、向量、書籤、連結、表單原封不動
   - 依每張圖印在頁面上的大小算有效 DPI，超過才縮

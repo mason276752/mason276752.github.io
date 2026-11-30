@@ -5,7 +5,7 @@ url: https://mason276752.github.io/giteditor/
 repo: https://github.com/mason276752/giteditor
 icon: /icons/giteditor.svg
 category: files
-order: 9
+order: 10
 features:
   - 拖入 repo 或 .git 資料夾，所有分支畫成樹狀的 commit 圖
   - 修改訊息、作者、提交者，以及作者時間和提交者時間（含時區）
