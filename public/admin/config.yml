@@ -130,4 +130,28 @@ collections:
           - { name: name, label: 名字, widget: string, hint: 首頁標題「嗨，我是 ○○」 }
           - { name: status, label: 近況, widget: string, hint: 首頁最上面的小標籤，例如：日本打工度假中 }
           - { name: description, label: 摘要, widget: text, hint: 搜尋結果和分享連結顯示的一句話。 }
+          # Saved next to about.md, where src/pages/index.astro looks for them.
+          - name: photo
+            label: 照片
+            widget: image
+            required: false
+            media_folder: ''
+            public_folder: ''
+            hint: 顯示在自我介紹旁邊。會先在瀏覽器裡縮小、轉成 WebP，並移除 EXIF。
+            media_libraries:
+              all:
+                transformations:
+                  raster_image: { format: webp, quality: 90, width: 2560, height: 2560 }
+          - name: photoBefore
+            label: 修圖前的照片
+            widget: image
+            required: false
+            media_folder: ''
+            public_folder: ''
+            hint: 可以不放。放了的話，照片會變成可以左右拖曳的「修圖前／修圖後」比較，兩張要同樣長寬。
+            media_libraries:
+              all:
+                transformations:
+                  raster_image: { format: webp, quality: 90, width: 2560, height: 2560 }
+          - { name: photoAlt, label: 照片描述, widget: string, required: false, hint: 照片的內容，給看不到圖片的人（螢幕閱讀器）。 }
           - { name: body, label: 自我介紹, widget: markdown }

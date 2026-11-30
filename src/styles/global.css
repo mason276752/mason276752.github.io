@@ -139,6 +139,7 @@ image-compare {
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+image-compare .ic-before { display: block; }
 image-compare .ic-after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos)); }
 image-compare :is(.ic-before, .ic-after) > img {
   display: block;

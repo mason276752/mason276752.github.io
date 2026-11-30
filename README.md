@@ -52,11 +52,11 @@ npm run photo <相簿> <圖片...>   # 把照片加到相簿
 ```
 src/
 ├── content.config.ts      # 內容集合的欄位定義
-├── content/about.md       # 首頁的自我介紹
+├── content/about.md       # 首頁的自我介紹（照片 about.jpg、about-before.jpg 放在旁邊）
 ├── content/albums/*/      # 每個相簿一個資料夾：index.md + 照片
 ├── content/tools/*.md     # 每個工具一個檔案
 ├── content/blog/*.md      # 每篇文章一個檔案
-├── components/            # ToolCard、PostList、AlbumCard、PhotoGrid（照片牆和看大圖）
+├── components/            # ToolCard、PostList、AlbumCard、PhotoGrid（照片牆和看大圖）、ImageCompare（.astro 頁面用的圖片比較）
 ├── lib/blog.ts            # 文章排序、草稿、日期、摘要
 ├── lib/photos.ts          # 相簿和照片的排序、草稿、網址
 ├── lib/album-photos.ts    # 把每個相簿的 photos: 拆成一張張照片（photos 集合）
@@ -80,17 +80,22 @@ scripts/new-photo.mjs      # npm run photo
 
 ## 改自我介紹
 
-首頁的文字在 `src/content/about.md`：
+首頁的文字和照片在 `src/content/about.md`：
 
 ```md
 ---
 name: Mason                  # 標題「嗨，我是 Mason」
 status: 日本打工度假中         # 標題上面的小標籤
 description: 一句話介紹       # 搜尋結果和分享連結顯示的摘要
+photo: ./about.jpg           # 文字旁邊的照片（可省略），和 about.md 放在同一個資料夾
+photoBefore: ./about-before.jpg  # 可省略；有的話照片變成「修圖前／修圖後」的圖片比較
+photoAlt: 照片內容的描述       # 給看不到圖片的人（螢幕閱讀器）
 ---
 
 自我介紹，用 Markdown 寫。
 ```
+
+照片在電腦上顯示在文字右邊，手機上在文字上方（裁成 4:5）。換照片就把新的圖片放進 `src/content/`、改 `photo:`；記得先拿掉 EXIF（`npm run photo` 處理過的、或從 /admin/ 上傳的都已經拿掉）。
 
 也可以在 [/admin/](https://mason276752.github.io/admin/) 的「頁面 → 關於我」線上改。
 

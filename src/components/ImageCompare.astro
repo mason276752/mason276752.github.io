@@ -1,0 +1,46 @@
+---
+// <image-compare> for .astro pages: two pictures on top of each other, with a line to drag between them.
+// Markdown gets the same markup from src/lib/image-compare.ts; keep the two in sync. The line is made draggable by
+// src/scripts/image-compare.ts and styled in src/styles/global.css.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  // Left of the line, and right of it.
+  before: ImageMetadata;
+  after: ImageMetadata;
+  // In the corners, e.g. 修圖前 / 修圖後.
+  beforeLabel?: string;
+  afterLabel?: string;
+  // What the pictures show; each one's label is added to it.
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const { before, after, beforeLabel = '', afterLabel = '', alt, widths, sizes, loading = 'lazy', ...attrs } = Astro.props;
+const sides = [
+  { src: before, label: beforeLabel, className: 'ic-before' },
+  { src: after, label: afterLabel, className: 'ic-after' },
+];
+const name = beforeLabel && afterLabel ? `比較「${beforeLabel}」和「${afterLabel}」` : '比較兩張圖片';
+---
+
+<image-compare {...attrs}>
+  {sides.map(({ src, label, className }) => (
+    <span class={className}>
+      <Image
+        src={src}
+        alt={[alt, label].filter(Boolean).join('，')}
+        widths={widths?.filter((w) => w <= src.width)}
+        sizes={sizes}
+        loading={loading}
+      />
+      {label && <span class="ic-label" aria-hidden="true">{label}</span>}
+    </span>
+  ))}
+  <span class="ic-handle" role="slider" tabindex="0" aria-label={name} aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></span>
+</image-compare>

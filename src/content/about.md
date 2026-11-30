@@ -2,6 +2,9 @@
 name: Mason
 status: 日本打工度假中
 description: Mason（mason276752）的個人網站。目前在日本打工度假，這裡放我拍的照片、寫的文章，還有自己做的線上小工具。
+photo: ./about.jpg
+photoBefore: ./about-before.jpg
+photoAlt: Mason 站在粉紅色的草原上，雙手在頭頂比愛心，背後是一棵大樹和藍天
 ---
 
 大家好，我叫 Mason，喜歡拍照。
