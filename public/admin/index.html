@@ -19,5 +19,28 @@
       integrity="sha384-/ZfxGJ2pp5+UxYN/fCTkbGwnm1ouOPKZXX28NKoGJd7QTv9UZILdcRD/hs2XE+vN"
       crossorigin="anonymous"
     ></script>
+    <script>
+      // 「圖片比較」 in the Markdown editors' insert menu: writes an <image-compare> block, which
+      // src/lib/image-compare.ts turns into two pictures with a line to drag between them.
+      // Registered right after the CMS loads, before it reads any content.
+      CMS.registerEditorComponent({
+        id: 'image-compare',
+        label: '圖片比較',
+        icon: 'compare',
+        fields: [
+          { name: 'before', label: '左邊的圖片', widget: 'image' },
+          { name: 'beforeAlt', label: '左邊的標籤', widget: 'string', required: false, hint: '顯示在左上角，例如「修圖前」。' },
+          { name: 'after', label: '右邊的圖片', widget: 'image', hint: '和左邊同樣長寬。' },
+          { name: 'afterAlt', label: '右邊的標籤', widget: 'string', required: false, hint: '顯示在右上角，例如「修圖後」。' },
+        ],
+        pattern:
+          /^<image-compare>\s*!\[(?<beforeAlt>[^\]]*)\]\((?<before>[^)\s]*)\)\s*!\[(?<afterAlt>[^\]]*)\]\((?<after>[^)\s]*)\)\s*<\/image-compare>$/ms,
+        fromBlock: (match) => ({ ...match.groups }),
+        toBlock: ({ before = '', beforeAlt = '', after = '', afterAlt = '' }) => {
+          const alt = (text) => text.replace(/[[\]]/g, '');
+          return `<image-compare>\n\n![${alt(beforeAlt)}](${before})\n![${alt(afterAlt)}](${after})\n\n</image-compare>`;
+        },
+      });
+    </script>
   </body>
 </html>

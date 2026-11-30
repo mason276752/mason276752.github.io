@@ -1,5 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
+import { imageCompare } from './src/lib/image-compare';
 
 // https://astro.build/config
 export default defineConfig({
@@ -8,5 +10,7 @@ export default defineConfig({
   markdown: {
     // Light by default; global.css switches to the dark theme in dark mode.
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
+    // `<image-compare>` blocks in any Markdown: see src/lib/image-compare.ts.
+    processor: satteri({ mdastPlugins: [imageCompare] }),
   },
 });

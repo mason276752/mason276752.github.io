@@ -38,13 +38,16 @@ export function albumPhotos(base: string): Loader {
             const id = `${album}/${slug}`;
             const text = typeof photo.text === 'string' && photo.text.trim() ? photo.text : undefined;
             const data = await parseData({ id, data: { ...photo, album, index }, filePath: fileURLToPath(file) });
+            const rendered = text ? await renderMarkdown(text, { fileURL: file }) : undefined;
             store.set({
               id,
               data,
               body: text,
               filePath: fileURLToPath(file).slice(fileURLToPath(config.root).length),
               digest: generateDigest({ ...photo, album, index }),
-              rendered: text ? await renderMarkdown(text, { fileURL: file }) : undefined,
+              rendered,
+              // Pictures in the write-up, as the glob loader does for posts, so Astro optimizes them too.
+              assetImports: rendered?.metadata?.imagePaths,
             });
           }
         }

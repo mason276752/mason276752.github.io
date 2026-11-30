@@ -15,9 +15,10 @@ const items = await Promise.all(
   photos.map(async (photo) => {
     const { image, text } = photo.data;
     const { Content } = await render(photo);
-    // Short notes fit under the photo in the lightbox; longer ones (or more than a paragraph) get the start
-    // and a link to the photo's page.
-    const long = !!text && (excerpt(text, 100).endsWith('…') || /\n\s*\n/.test(text.trim()));
+    // Short notes fit under the photo in the lightbox; longer ones (more than a paragraph, or with pictures such
+    // as an <image-compare>) get the start and a link to the photo's page.
+    const long =
+      !!text && (excerpt(text, 100).endsWith('…') || /\n\s*\n/.test(text.trim()) || /!\[|<img|<image-compare/i.test(text));
     const short = long ? excerpt(text, 50) : '';
     return { photo, ratio: image.width / image.height, large: await largeImage(photo), Content, short, long };
   }),

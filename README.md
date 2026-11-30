@@ -60,6 +60,8 @@ src/
 ├── lib/blog.ts            # 文章排序、草稿、日期、摘要
 ├── lib/photos.ts          # 相簿和照片的排序、草稿、網址
 ├── lib/album-photos.ts    # 把每個相簿的 photos: 拆成一張張照片（photos 集合）
+├── lib/image-compare.ts   # Markdown 的 <image-compare>：建置時排好兩張圖
+├── scripts/image-compare.ts   # <image-compare> 的拖曳
 ├── layouts/BaseLayout.astro   # <head>、頁首、頁尾
 ├── pages/index.astro      # 首頁（關於我）
 ├── pages/photos/          # /photos/、/photos/<相簿>/、/photos/<相簿>/<照片>/
@@ -209,6 +211,27 @@ token 只存在那個瀏覽器裡。登出或換電腦要重新貼；過期了�
 ### 方法三：在 GitHub 網頁上改
 
 每篇文章底下有「在 GitHub 上編輯」連結。要新增的話，在 GitHub 上打開 `src/content/blog/` → Add file → Create new file。
+
+## 比較兩張圖片
+
+文章、相簿文章、照片說明裡都可以放「圖片比較」：兩張同樣長寬的圖疊在一起，中間一條直線，左右拖曳就能看兩張的差異，適合放修圖前後、不同設定拍的同一個畫面。
+
+```md
+<image-compare>
+
+![修圖前](./before.jpg)
+![修圖後](./after.jpg)
+
+</image-compare>
+```
+
+- 第一張在直線左邊、第二張在右邊；`[ ]` 裡的文字會顯示在左上角和右上角當標籤，不想要標籤就留空 `![](./before.jpg)`。
+- 圖片寫法和一般圖片一樣：`./photo.jpg`（和 `.md` 放一起，Astro 會壓縮）或 `/images/blog/photo.jpg` 都可以。
+- 兩張最好同樣長寬；第二張比例不同的話，會裁成和第一張一樣。
+- 前後空行建議照上面留著（不留也可以）。裡面只能放兩張圖片；寫錯的話，網站上會照原樣顯示兩張圖，`npm run build` 也會印出警告。
+- 電腦用滑鼠拖或點；手機左右滑或點一下（上下滑還是捲動頁面）；用 Tab 選到直線後，也可以按方向鍵、Home、End。
+- 照片說明裡有圖片的話，看大圖時只顯示開頭和「閱讀全文」，比較圖在照片自己的頁面上看。
+- 在 /admin/ 的編輯器裡，從「插入」選「圖片比較」，選兩張圖、填標籤即可。
 
 ## 新增其他內容
 
